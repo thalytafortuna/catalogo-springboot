@@ -1,4 +1,4 @@
-package dev.fadinha.catalogo;
+package dev.fadinha.catalogo.service;
 
 import dev.fadinha.catalogo.entity.Plataforma;
 import dev.fadinha.catalogo.repository.PlataformaRepository;
