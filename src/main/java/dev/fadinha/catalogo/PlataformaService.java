@@ -20,7 +20,7 @@ public class PlataformaService {
     }
 
     public Plataforma criar(Plataforma plataforma){
-        //criando plataforma
+        //Aqui eu crio uma nova plataforma
         Plataforma criar = repository.save(plataforma);
         return criar;
     }
