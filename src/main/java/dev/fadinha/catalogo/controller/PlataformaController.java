@@ -35,11 +35,12 @@ public class PlataformaController {
 
     @DeleteMapping("/deletar")
     public ResponseEntity deletar(@RequestParam("id") Long id){
-        boolean plataformaEncontrada = service.deletar(id);
-        if(plataformaEncontrada){
-            return ResponseEntity.ok("Plataforma deletada com sucesso");
+        Plataforma buscada = service.buscar(id);
+        if(buscada == null){
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.notFound().build();
+        service.deletar(buscada);
+        return ResponseEntity.ok(buscada);
     }
 
 
@@ -48,18 +49,20 @@ public class PlataformaController {
         if(plataforma.getId() != null){
             return ResponseEntity.badRequest().build();
         }
-        service.criar(plataforma);
-        return ResponseEntity.ok("Dados salvos com sucesso!");
+        Plataforma salva = service.salvar(plataforma);
+        return ResponseEntity.ok(salva);
 
     }
 
     @PutMapping("/alterar")
     public ResponseEntity alterar(@RequestParam("id") Long id , @RequestBody Plataforma plataforma){
         plataforma.setId(id);
-        if(service.alterar(plataforma)){
-            return ResponseEntity.ok("Alteração realizada!");
+        Plataforma buscada = service.buscar(id);
+        if(buscada == null){
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.notFound().build();
+        Plataforma alterada = service.salvar(plataforma);
+        return ResponseEntity.ok(alterada);
     }
 
 }
