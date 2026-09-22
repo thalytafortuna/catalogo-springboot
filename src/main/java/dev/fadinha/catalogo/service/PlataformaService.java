@@ -32,4 +32,8 @@ public class PlataformaService {
         repository.delete(plataforma);
 
     }
+
+    public boolean nomeExistente(String nome){
+        return repository.existsByNomeIgnoreCase(nome);
+    }
 }

@@ -3,6 +3,7 @@ package dev.fadinha.catalogo.controller;
 import dev.fadinha.catalogo.entity.Plataforma;
 import dev.fadinha.catalogo.service.PlataformaService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -48,6 +49,9 @@ public class PlataformaController {
     public ResponseEntity salvar(@RequestBody Plataforma plataforma){
         if(plataforma.getId() != null){
             return ResponseEntity.badRequest().build();
+        }
+        if(service.nomeExistente(plataforma.getNome())){
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
         Plataforma salva = service.salvar(plataforma);
         return ResponseEntity.ok(salva);
