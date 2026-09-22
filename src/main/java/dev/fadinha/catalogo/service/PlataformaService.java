@@ -19,33 +19,17 @@ public class PlataformaService {
         return listaPlataforma;
     }
 
-    public Plataforma criar(Plataforma plataforma){
-        //Aqui eu crio uma nova plataforma
-        Plataforma criar = repository.save(plataforma);
-        return criar;
+    public Plataforma salvar(Plataforma plataforma){
+        Plataforma salvo = repository.save(plataforma);
+        return salvo;
     }
 
     public Plataforma buscar(Long id){
-        Optional<Plataforma> opt = repository.findById(id);
-        return opt.orElse(null);
+        return repository.findById(id).orElse(null);
     }
 
-    public boolean alterar(Plataforma plataforma){
-        if(buscar(plataforma.getId()) == null){
-            return false;
-        }
-        repository.save(plataforma);
-        return true;
-    }
-
-    public boolean deletar(Long id){
-        Plataforma plataforma = buscar(id);
-        if(plataforma == null){
-            return false;
-        }
+    public void deletar(Plataforma plataforma){
         repository.delete(plataforma);
-        return true;
-
 
     }
 }
